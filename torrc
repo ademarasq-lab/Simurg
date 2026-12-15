@@ -1,0 +1,10 @@
+Log notice file /dev/null
+SafeLogging 1
+SocksPort 0
+ExitRelay 0
+HiddenServiceDir /var/lib/tor/simurg_dropbox/
+HiddenServiceVersion 3
+HiddenServicePort 80 127.0.0.1:8080
+HiddenServicePoWDefensesEnabled 1
+HiddenServicePoWQueueRate 25
+HiddenServicePoWQueueBurst 250

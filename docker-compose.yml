@@ -1,0 +1,26 @@
+services:
+  simurg-dropbox:
+    build: ../simurg_dropbox
+    network_mode: "service:tor-onion"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "none"
+    mem_limit: 256m
+    restart: unless-stopped
+
+  tor-onion:
+    image: alpine:3.20
+    command: ["sh", "-c", "apk add --no-cache tor && exec tor -f /etc/tor/torrc"]
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=16m
+      - /var/lib/tor/simurg_dropbox:uid=100,gid=101,mode=0700,size=8m
+    volumes:
+      - ./torrc:/etc/tor/torrc:ro
+    logging:
+      driver: "none"
+    restart: unless-stopped
